@@ -104,13 +104,24 @@ body:has(#open:not(.bye)){overflow:hidden}
 #fin{border:0;font:900 1.1rem Nunito,sans-serif;margin-top:30px;position:relative;z-index:2}#again{border:0;font:900 1rem Nunito,sans-serif;margin-top:30px}
 #final{display:none;position:relative;z-index:2}#final.on{display:block;animation:unfold 1.2s}
 @media(max-width:700px){.dc{scale:.55}.cane{scale:.6}.cane.r{scale:-.6 .6}.corner{scale:.7}.say{padding-left:44px;padding-right:44px}}
-.dc,.p{pointer-events:auto;cursor:pointer}.corner{animation:sway .76s ease-in-out infinite}h2{animation:float 2.3s ease-in-out infinite}</style>
+.dc,.p{pointer-events:auto;cursor:pointer}.corner{animation:sway .76s ease-in-out infinite}h2{animation:float 2.3s ease-in-out infinite}#box{display:none;position:fixed;right:12px;bottom:64px;z-index:9;background:#fffaf0;border:4px solid #c9361f;border-radius:22px;padding:14px;width:min(290px,90vw);text-align:center;color:#4a2c12;box-shadow:0 12px 30px #0005}#box.show{display:block;animation:unfold .5s}#box button{display:block;width:100%;margin-top:7px;border:2px solid #e9a400;background:#fff;border-radius:99px;padding:7px;font:900 .85rem Nunito,sans-serif;color:#4a2c12}#box button.sel{background:#ffd23f}#box small{display:block;margin-top:6px;color:#c9361f}
+#prog{position:fixed;left:0;top:0;height:6px;width:100%;transform-origin:0 0;scale:0 1;z-index:15;background:repeating-linear-gradient(45deg,#d93622 0 10px,#fff 10px 20px)}
+nav a{transition:.25s}nav a:hover{transform:translateY(-3px) rotate(-4deg)}nav a.now{background:#c9361f;color:#fff}
+button,.cta{transition:translate .2s,filter .2s}button:hover,.cta:hover{translate:0 -4px;filter:brightness(1.08)}button:active,.cta:active{translate:0 2px;filter:brightness(.92)}
+figure,.o{will-change:transform}.shine{position:relative}figure:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,#0000 40%,#fff9 50%,#0000 60%) 200% 0/300% 100%;animation:sh 4s infinite;pointer-events:none}figure{position:relative}@keyframes sh{40%,100%{background-position:-100% 0}}
+.hang{position:absolute;top:0;width:3px;height:var(--h);background:#b8860b;transform-origin:50% 0;animation:swing 3.4s ease-in-out infinite;z-index:1;pointer-events:none}
+.hang:after{content:"";position:absolute;top:100%;left:-18px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 8%,var(--c) 40%);box-shadow:0 8px 14px #0003}@keyframes swing{0%,100%{rotate:9deg}50%{rotate:-9deg}}
+.parade{position:absolute;left:0;right:0;bottom:0;height:70px;overflow:hidden;pointer-events:none;z-index:1}.parade i{position:absolute;bottom:4px;width:58px;height:58px;animation:walk 18s linear infinite}.parade i i{position:static;display:block;width:100%;height:100%;animation:gal .7s ease-in-out infinite}@keyframes walk{from{left:-70px}to{left:100%}}
+section,#intro{padding-bottom:130px!important}
+.trail{position:fixed;width:16px;height:16px;pointer-events:none;z-index:14;animation:tr .8s forwards}@keyframes tr{to{translate:0 30px;scale:0;rotate:180deg}}
+@media(max-width:700px){.hang{scale:.7;transform-origin:50% 0}}
+</style>
 </head>
 
 <body><div id="open"><span class="p dc sway" style="left:4%;bottom:5%;--s:150px;animation-delay:-4.7s"><i class="a tree"></i></span><span class="p dc sway" style="right:5%;bottom:5%;--s:130px;animation-delay:-4.4s"><i class="a snowman"></i></span><span class="p dc bob" style="left:8%;top:9%;--s:100px;animation-delay:-0.5s"><i class="a santa"></i></span><span class="p dc sway" style="right:9%;top:11%;--s:90px;animation-delay:-0.7s"><i class="a bell"></i></span><span class="p dc tw" style="left:28%;top:16%;--s:44px;animation-delay:-1.1s"><i class="a xglow"></i></span><span class="p dc tw" style="right:26%;bottom:20%;--s:44px;animation-delay:-4.8s"><i class="a xsparkle"></i></span><h2>hi cara, may gift ka</h2><button id="go"><i class="a gift"></i><span>open it</span></button></div><div class="corner"></div><div class="corner r"></div>
     <canvas id="snow"></canvas>
     <nav><a href="#home">home</a><a href="#months">us</a><a href="#photos">photos</a><a href="#letter">letter</a><a href="#outro">end</a></nav>
-    <button id="snd">sound: off</button>
+    <div id="box"></div><button id="snd">♫ music box</button>
     <header id="home">
         <div class="ly" data-d="0.15"><span class="p glow" style="right:8%;top:13%;--s:clamp(90px,14vw,190px);animation-delay:-1.9s"><i class="a moon"></i></span><span class="p tw" style="left:21%;top:33%;--s:15px;animation-delay:-0.4s"><i class="a star"></i></span><span class="p tw"
             style="left:70%;top:14%;--s:25px;animation-delay:-3.5s"><i class="a star"></i></span><span class="p tw" style="left:66%;top:21%;--s:15px;animation-delay:-0.5s"><i class="a star"></i></span><span class="p tw" style="left:55%;top:12%;--s:21px;animation-delay:-0.5s"><i class="a star"></i></span>
@@ -220,19 +231,27 @@ body:has(#open:not(.bye)){overflow:hidden}
         $('tl').innerHTML=T.concat([["today","christmas, still us"]]).map(function(t){return '<div class="o"><b>'+t[0]+'</b>'+t[1]+'</div>'}).join('');
         
         
-        /* SOUND: Jingle Bells is played by the page itself. Optional: put your own alliwant.mp3 beside this file */
-var on=false,AC,MG,timer,step=0,next=0,own=new Audio('alliwant.mp3'),useOwn=false;own.loop=true;own.oncanplay=function(){useOwn=true;if(on)play()};
-var NT={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99},CH={C:[130.8,329.6,392],F:[174.6,349.2,440],D:[146.8,370,440],G:[196,293.7,392]};
-var A='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ',SONG=(A+'E1 D1 D1 E1 D2 G2 '+A+'G1 G1 F1 D1 C4').split(' '),BARS='CCCCFCDGCCCCFCGC';
-var mel={},len=0;SONG.forEach(function(n){mel[len*2]=[NT[n[0]],+n.slice(1)];len+=+n.slice(1)});
+        /* MUSIC BOX */
+var on=false,AC,MG,timer,cur=0,idx=0,t0=0;
+var CH={C:[130.8,329.6,392],Cm:[130.8,311.1,392],F:[174.6,349.2,440],Fm:[174.6,349.2,415.3],D:[146.8,370,440],Dm:[146.8,349.2,440],E:[164.8,329.6,415.3],Em:[164.8,329.6,392],A:[220,329.6,440],Am:[220,329.6,523.3],G:[196,293.7,392]},SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+var J='E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ';
+var AIW_V='G,1 C1 E1 G1 A.5 G.5 E1 C1.5 R.5 G,1 C1 E1 G1 A.5 G.5 E1 C1.5 R.5 A,1 C1 F1 A1 B.5 A.5 F1 D1.5 R.5 A,1 C1 F1 Ab1 G.5 F.5 D1 C1.5 R.5 ';
+var AIW_C="G1 E'1 D'1 C'1 B.5 A.5 G1 E1.5 R.5 A1 C'1 B1 A1 G.5 E.5 C1 D1.5 R.5 G1 E'1 D'1 C'1 B.5 A.5 G1 E1.5 R.5 F1 A1 G1 F1 E.5 D.5 B,1 C3 R1";
+/* name, seconds per beat, beats per bar, pickup beats, chords, notes (' high, , low) */
+var S=[['jingle bells',.46,4,0,'CCCCFCDGCCCCFCGC',J+'E1 D1 D1 E1 D2 G2 '+J+'G1 G1 F1 D1 C4'],
+['silent night',.62,3,0,'CCCCGGCCFFCCFFCCGGCCCGCC',"G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 D'2 D'1 B3 C'2 C'1 G3 A2 A1 C'1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 C'1.5 B.5 A1 G1.5 A.5 G1 E3 D'2 D'1 F'1.5 D'.5 B1 C'3 E'3 C'1 G1 E1 G1.5 F.5 D1 C3"],
+['we wish you a merry christmas',.44,3,1,'CFDGCFGC',"G,1 C1 C.5 D.5 C.5 B,.5 A,1 A,1 A,1 D1 D.5 E.5 D.5 C.5 B,1 G,1 G,1 E1 E.5 F.5 E.5 D.5 C1 A,1 G,.5 G,.5 A,1 D1 B,1 C2"],
+['o christmas tree',.6,3,1,'CCGC',"G,1 C.75 C.25 C1 D1 E.75 E.25 E1.5 E.5 D.5 E.5 F1 B,1 D1 C2"],
+['all i want for christmas is you',.4,4,0,['C','C','Em','Em','F','F','Fm','Fm','C','C','Am','Am','C','C','F','G'],AIW_V+AIW_C]];
+var SONGS=S.map(function(a){var ev=[],t=0;a[5].split(' ').forEach(function(n){var m=n.match(/([A-GR])([#b]?)([',]?)([\d.]+)/),d=+m[4];if(m[1]!=='R'){var s=SEMI[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0),f=523.25*Math.pow(2,s/12+(m[3]=="'"?1:m[3]?-1:0));ev.push([t,f,d,.22])}t+=d});
+for(var k=0;k<a[4].length;k++){var c=CH[a[4][k]],b=a[3]+k*a[2];ev.push([b,c[0],a[2],.14]);for(var j=1;j<a[2];j++)ev.push([b+j,c[1+(j+1)%2],1,.05])}
+ev.sort(function(x,y){return x[0]-y[0]});return {ev:ev,len:t,spb:a[1]}});
 function init(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.7;MG.connect(AC.destination)}AC.resume()}
 function tone(f,t,d,v,type,to){var o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.02)}
 function shake(t,v){var n=AC.sampleRate*.07,buf=AC.createBuffer(1,n,AC.sampleRate),x=buf.getChannelData(0);for(var i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);var src=AC.createBufferSource(),h=AC.createBiquadFilter(),g=AC.createGain();src.buffer=buf;h.type='highpass';h.frequency.value=7000;g.gain.value=v;src.connect(h);h.connect(g);g.connect(MG);src.start(t)}
-function tick(){var e=.19;while(next<AC.currentTime+.2){var i=step%(len*2),m=mel[i],ch=CH[BARS[Math.floor(i/8)]];
-if(m){var d=m[1]*e*2*.9;tone(m[0],next,d,.3,'triangle');tone(m[0]*2,next,d*.6,.09);tone(m[0]*3,next,.12,.03)}
-if(i%4==0)tone(ch[0],next,.3,.25);if(i%4==2){tone(ch[1],next,.16,.07,'triangle');tone(ch[2],next,.16,.07,'triangle')}
-shake(next,i%2?.07:.16);next+=e;step++}}
-function play(){init();clearInterval(timer);own.pause();if(on){if(useOwn)own.play();else{next=AC.currentTime+.05;timer=setInterval(tick,50)}}$('snd').textContent=on?'sound: on':'sound: off'}
+function tick(){var q=SONGS[cur];for(;;){var e=q.ev[idx],t=t0+e[0]*q.spb;if(t>AC.currentTime+.25)break;var d=Math.max(e[2]*q.spb*1.3,.5);tone(e[1],t,d,e[3]);tone(e[1]*2,t,d*.5,e[3]*.25);tone(e[1]*4,t,.15,e[3]*.1);if(++idx>=q.ev.length){idx=0;t0+=(q.len+2)*q.spb}}}
+function play(){init();clearInterval(timer);if(on){idx=0;t0=AC.currentTime+.1;timer=setInterval(tick,60)}
+document.querySelectorAll('#box [data-s]').forEach(function(b){b.className=on&&+b.dataset.s===cur?'sel':''});$('snd').textContent=on?'♫ music box':'♫ sound off'}
 var fx={tap:function(t){tone(1568,t,.12,.15);tone(2093,t+.05,.15,.12)},
 open:function(t){[523,659,784,1047,1319].forEach(function(f,i){tone(f,t+i*.07,.25,.22,'triangle')});for(var i=0;i<8;i++)shake(t+i*.05,.2)},
 paper:function(t){for(var i=0;i<6;i++)shake(t+i*.035,.3);tone(400,t,.4,.2,'sine',1400)},
@@ -240,7 +259,9 @@ pop:function(t){tone(900,t,.18,.3,'sine',200)},
 party:function(t){[523,523,659,784,1047,784,1047].forEach(function(f,i){tone(f,t+i*.11,.3,.25,'square');tone(f*2,t+i*.11,.3,.08)});for(var i=0;i<20;i++)shake(t+i*.05,.25)},
 chime:function(t){tone(1319,t,.3,.1);tone(1760,t+.09,.35,.1)}};
 function sfx(n){if(!on)return;init();fx[n](AC.currentTime+.01)}
-$('snd').onclick=function(){on=!on;play()};
+$('box').innerHTML='<b>cara\'s music box</b>'+S.map(function(a,i){return '<button data-s="'+i+'">'+a[0]+'</button>'}).join('')+'<button data-s="off">sound off</button><small id="note"></small>';
+$('snd').onclick=function(){$('box').classList.toggle('show')};
+$('box').onclick=function(e){var v=e.target.dataset.s;if(v===undefined)return;$('note').textContent='';if(v==='off')on=false;else{on=true;cur=+v}play()};
 addEventListener('click',function(e){var el=e.target.closest('button,a,.p,figure,.o');if(!el||el.id==='snd')return;sfx({go:'open',env:'paper',fin:'party'}[el.id]||(el.matches('.p')?'pop':'tap'))});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)sfx('chime')})},{rootMargin:'-50% 0px -50% 0px'});
 document.querySelectorAll('section,#intro').forEach(function(e){io.observe(e)});
@@ -261,6 +282,16 @@ var c=$('snow'),x=c.getContext('2d'),F=[];function rs(){c.width=innerWidth;c.hei
 $('go').onclick=function(){$('open').classList.add('bye');scrollTo(0,0);on=true;play()};
 $('fin').onclick=function(){this.remove();$('final').classList.add('on');var N=['star','heart','gift','flake','bell'];for(var k=0;k<90;k++){var b=document.createElement('i'),a=Math.random()*6.3,v=Math.random()*520+40;b.className='bit a '+N[k%5];b.style.cssText='left:50%;top:50%;animation-duration:'+(1+Math.random()*1.6)+'s;--x:'+Math.cos(a)*v+'px;--y:'+Math.sin(a)*v+'px';document.body.appendChild(b);setTimeout(b.remove.bind(b),2700)}};
 $('again').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+
+var bar=document.createElement('div');bar.id='prog';document.body.appendChild(bar);
+var navs=document.querySelectorAll('nav a');
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.scale=(scrollY/(h.scrollHeight-innerHeight))+' 1';
+var cur='';document.querySelectorAll('header,section').forEach(function(q){if(q.getBoundingClientRect().top<innerHeight/2)cur='#'+q.id});navs.forEach(function(a){a.classList.toggle('now',a.getAttribute('href')===cur)});
+document.querySelectorAll('.dc').forEach(function(d,i){var r=d.parentNode.getBoundingClientRect();d.style.translate='0 '+(r.top*(i%2?.07:-.05))+'px'})});
+document.querySelectorAll('section,#intro').forEach(function(q,n){var h='';[[9,30,'#d93622'],[19,48,'#f5a800'],[81,42,'#2f8f4e'],[91,26,'#d93622']].forEach(function(o,k){h+='<i class="hang" style="left:'+o[0]+'%;--h:'+o[1]+'px;--c:'+o[2]+';animation-delay:-'+(k+n)*.7+'s"></i>'});
+h+='<div class="parade">'+['santa','deer','snowman','gift','tree'].map(function(a,k){return '<i style="animation-delay:-'+(k*1.3+n*3)+'s"><i class="a '+a+'"></i></i>'}).join('')+'</div>';q.insertAdjacentHTML('beforeend',h)});
+document.querySelectorAll('figure,.o').forEach(function(el){el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.animation='none';el.style.transform='perspective(600px) rotateX('+(-y*22)+'deg) rotateY('+(x*22)+'deg) scale(1.08)'});el.addEventListener('pointerleave',function(){el.style.transform='';el.style.animation=''})});
+var last=0;addEventListener('pointermove',function(e){if(Date.now()-last<70)return;last=Date.now();var t=document.createElement('i');t.className='trail a star';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';document.body.appendChild(t);setTimeout(function(){t.remove()},800)});
 </script>
 </body>
 
